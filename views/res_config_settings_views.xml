@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 1. 擴充 res.config.settings 表單視圖 -->
+    <record id="res_config_settings_view_form_credit_control" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.credit.control</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='sale_management']" position="inside">
+                <block title="客戶信用額度控制參數(公司層級)" name="sale_credit_control_setting_container">
+                    <!-- 左欄：單選按鈕 (不檢查 / 警告 / 拒絕) -->
+                    <setting id="credit_check_so_save_setting" string="訂單存檔時">
+                        <field name="credit_check_so_save" widget="radio" options="{'horizontal': true}"/>
+                    </setting>
+                    <!-- 右欄：百分比輸入 -->
+                    <setting id="credit_ratio_uncollected_note_setting" string="未兌現應收票據比率">
+                        <div class="content-group">
+                            <field name="credit_ratio_uncollected_note" class="oe_inline text-end"/>
+                            <span class="ms-1">%</span>
+                        </div>
+                    </setting>
+
+                    <setting id="credit_check_so_confirm_setting" string="訂單確認時">
+                        <field name="credit_check_so_confirm" widget="radio" options="{'horizontal': true}"/>
+                    </setting>
+                    <setting id="credit_ratio_receivable_setting" string="應收帳款比率">
+                        <div class="content-group">
+                            <field name="credit_ratio_receivable" class="oe_inline text-end"/>
+                            <span class="ms-1">%</span>
+                        </div>
+                    </setting>
+
+                    <setting id="credit_check_do_save_setting" string="銷貨單存檔時">
+                        <field name="credit_check_do_save" widget="radio" options="{'horizontal': true}"/>
+                    </setting>
+                    <setting id="credit_ratio_unbilled_delivery_setting" string="未結帳銷貨金額比率">
+                        <div class="content-group">
+                            <field name="credit_ratio_unbilled_delivery" class="oe_inline text-end"/>
+                            <span class="ms-1">%</span>
+                        </div>
+                    </setting>
+
+                    <setting id="credit_check_do_validate_setting" string="銷貨單確認(驗證)時">
+                        <field name="credit_check_do_validate" widget="radio" options="{'horizontal': true}"/>
+                    </setting>
+                    <setting id="credit_ratio_undelivered_so_setting" string="未出貨訂單金額比率">
+                        <div class="content-group">
+                            <field name="credit_ratio_undelivered_so" class="oe_inline text-end"/>
+                            <span class="ms-1">%</span>
+                        </div>
+                    </setting>
+
+                    <setting id="credit_check_temp_confirm_setting" string="暫出單確認時">
+                        <field name="credit_check_temp_confirm" widget="radio" options="{'horizontal': true}"/>
+                    </setting>
+                    <setting id="credit_ratio_unreturned_temp_setting" string="未歸還暫出金額比率">
+                        <div class="content-group">
+                            <field name="credit_ratio_unreturned_temp" class="oe_inline text-end"/>
+                            <span class="ms-1">%</span>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- 2. 建立獨立開啟「銷售設定」的 Action 與選單 (設定 > 銷售 > 信用控制) -->
+    <record id="action_sale_credit_control_config" model="ir.actions.act_window">
+        <field name="name">信用額度控制參數設定</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'module': 'sale_management', 'bin_size': False}</field>
+    </record>
+    <!-- 將 Action 加入「設定 > 銷售」選單 
+    <menuitem id="menu_sale_credit_control_config"
+              name="客戶信用額度控制"
+              parent="sale.menu_sale_config"
+              action="action_sale_credit_control_config"
+              sequence="5"/>
+    -->
+</odoo>
